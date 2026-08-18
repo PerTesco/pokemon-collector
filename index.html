@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pokémon Collector — Alpha (Kanto)</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Pokémon Collector <span class="badge">Alpha · Kanto</span></h1>
+    <div class="currencies">
+      <div class="currency" title="Coins — verdiend per catch">🪙 <span id="coins">0</span></div>
+      <div class="currency" title="PokéDust — van duplicate catches">✨ <span id="dust">0</span></div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="encounter-panel">
+      <div class="encounter-stage" id="stage">
+        <div class="stage-placeholder" id="stagePlaceholder">Klik EXPLORE om je avontuur te beginnen.</div>
+      </div>
+      <button id="exploreBtn" class="explore-btn">EXPLORE</button>
+      <div class="log" id="log"></div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="panel stats-panel">
+        <h2>Stats</h2>
+        <dl>
+          <dt>Encounters</dt><dd id="statEncounters">0</dd>
+          <dt>Pokédex</dt><dd id="statDex">0 / 151</dd>
+          <dt>Varianten</dt><dd id="statVariants">0 / 1208</dd>
+          <dt>Shinies+</dt><dd id="statShinies">0 / 151</dd>
+          <dt>Completion</dt><dd id="statCompletion">0.00%</dd>
+          <dt>Rarest catch</dt><dd id="statRarest">—</dd>
+        </dl>
+      </div>
+
+      <div class="panel shop-panel">
+        <h2>Shop</h2>
+        <div class="shop-item" id="shop-runningShoes">
+          <div class="shop-item-info">
+            <strong>👟 Running Shoes</strong>
+            <p>Verkort de cooldown tussen encounters.</p>
+            <span class="shop-level">Lvl <span class="lvl">0</span></span>
+          </div>
+          <button class="buy-btn" data-upgrade="runningShoes" data-currency="coins">Kopen (<span class="cost">50</span> 🪙)</button>
+        </div>
+        <div class="shop-item" id="shop-incense">
+          <div class="shop-item-info">
+            <strong>🔥 Incense</strong>
+            <p>Verhoogt de kans op rare/legendary Pokémon.</p>
+            <span class="shop-level">Lvl <span class="lvl">0</span></span>
+          </div>
+          <button class="buy-btn" data-upgrade="incense" data-currency="coins">Kopen (<span class="cost">100</span> 🪙)</button>
+        </div>
+        <div class="shop-item" id="shop-coinBooster">
+          <div class="shop-item-info">
+            <strong>💰 Coin Booster</strong>
+            <p>Verhoogt coins per catch.</p>
+            <span class="shop-level">Lvl <span class="lvl">0</span></span>
+          </div>
+          <button class="buy-btn" data-upgrade="coinBooster" data-currency="coins">Kopen (<span class="cost">75</span> 🪙)</button>
+        </div>
+        <div class="shop-item" id="shop-luckyCharm">
+          <div class="shop-item-info">
+            <strong>🍀 Lucky Charm</strong>
+            <p>Verhoogt de kans op zeldzame varianten. Gekocht met PokéDust.</p>
+            <span class="shop-level">Lvl <span class="lvl">0</span></span>
+          </div>
+          <button class="buy-btn" data-upgrade="luckyCharm" data-currency="dust">Kopen (<span class="cost">10</span> ✨)</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <button id="resetBtn" class="reset-btn">Reset save</button>
+      </div>
+    </aside>
+  </main>
+
+  <section class="pokedex-panel">
+    <h2>Pokédex</h2>
+    <div class="pokedex-grid" id="pokedexGrid"></div>
+  </section>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modal"></div>
+  </div>
+
+  <footer class="disclaimer">
+    Fanproject, niet-commercieel prototype. Pokémon en Pokémon-namen zijn handelsmerken van Nintendo / Game Freak / The Pokémon Company.
+    Sprites via de openbare <a href="https://github.com/PokeAPI/sprites" target="_blank" rel="noopener">PokéAPI sprites</a> repository — geen officiële affiliatie.
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
